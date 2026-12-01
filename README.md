@@ -6,7 +6,7 @@ El proyecto enseña redes y backend .NET. Prioriza entender el camino crítico d
 
 ## Estado
 
-MVP en diseño. Scope 00 pendiente.
+MVP en diseño. Scope 00 completado. Scope 01 en curso.
 
 ## Stack
 

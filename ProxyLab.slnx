@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Proxy/Proxy.csproj" />
+    <Project Path="src/Upstream.Echo/Upstream.Echo.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Proxy.Tests/Proxy.Tests.csproj" />
+  </Folder>
+</Solution>

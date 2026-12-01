@@ -2,8 +2,8 @@
 
 ## Estado Actual
 
-- **Scope Activo:** Scope 00 — Base ejecutable.
-- **Siguiente paso inmediato:** Inicializar git y crear la solución con tres proyectos.
+- **Scope Activo:** Scope 01 — Reenvío mínimo.
+- **Siguiente paso inmediato:** Crear `ProxyEndpoint` con `MapFallback` y reenviar a un upstream fijo.
 - **Bloqueos / Pendientes:** Ninguno.
 
 ---
@@ -51,7 +51,7 @@ Los scopes 02, 03 y 06 no habilitan a nadie. Son calidad. Pueden moverse de orde
 
 ## Mapa de Scopes
 
-### [ ] Scope 00 — Base ejecutable
+### [x] Scope 00 — Base ejecutable
 
 - **Construye:** solución `ProxyLab.sln`, `Proxy` en `:8080`, `Upstream.Echo` en `:5001`, `Proxy.Tests`. El proxy devuelve texto fijo.
 - **Done:** `dotnet build` sin warnings. `dotnet test` verde. `curl :8080` devuelve el texto fijo. `curl :5001/health` devuelve `200`.
