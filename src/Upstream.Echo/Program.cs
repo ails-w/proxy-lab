@@ -1,12 +1,13 @@
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-app.MapGet("/", () => new
+app.MapGet("/health", () => Results.Ok());
+
+app.MapFallback((HttpContext context) => new
 {
     upstream = "echo",
-    status = "alive"
+    method = context.Request.Method,
+    path = context.Request.Path.Value
 });
-
-app.MapGet("/health", () => Results.Ok());
 
 app.Run();

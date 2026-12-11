@@ -19,10 +19,10 @@ MVP en diseño. Scope 00 completado. Scope 01 en curso.
 
 | Documento | Contenido |
 |---|---|
-| [Docs/PROJECT.md](Docs/PROJECT.md) | Qué es el sistema, arquitectura e invariantes |
-| [Docs/STATUS.md](Docs/STATUS.md) | Scope activo y mapa de scopes |
+| [docs/PROJECT.md](docs/PROJECT.md) | Qué es el sistema, arquitectura e invariantes |
+| [docs/STATUS.md](docs/STATUS.md) | Scope activo y mapa de scopes |
 | [AGENTS.md](AGENTS.md) | Reglas de trabajo |
-| [Docs/learning/](Docs/learning/) | Notas de aprendizaje por scope |
+| [docs/learning/](docs/learning/) | Notas de aprendizaje por scope |
 
 ## Arranque rápido
 
@@ -41,7 +41,7 @@ Los comandos funcionan a partir del Scope 01.
 proxy-lab/
 ├── AGENTS.md
 ├── README.md
-├── Docs/
+├── docs/
 ├── src/
 │   ├── Proxy/
 │   └── Upstream.Echo/

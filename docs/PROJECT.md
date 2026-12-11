@@ -103,7 +103,7 @@ La solución divide responsabilidades:
 
 ### Punto de unión entre planos
 
-```csharp
+```cs
 app.UseRouting();
 app.MapRazorPages();                          // Control plane. Ruta fija.
 app.MapFallback(proxyEndpoint.ForwardAsync);  // Data plane. Última opción.

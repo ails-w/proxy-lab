@@ -4,7 +4,7 @@
 
 - **Objetivo:** Un proxy reverso didáctico que reparte tráfico HTTP entre varios upstreams y muestra su estado.
 - **Stack:** C#, .NET 10, ASP.NET Core, Razor Pages, `HttpClient`, xUnit.
-- **Fuente de verdad:** `Docs/PROJECT.md`. Si una instrucción contradice `Docs/PROJECT.md`, gana `Docs/PROJECT.md`.
+- **Fuente de verdad:** `docs/PROJECT.md`. Si una instrucción contradice `docs/PROJECT.md`, gana `docs/PROJECT.md`.
 - **Nivel del usuario:** principiante en redes y en backend. Define cada término técnico la primera vez que lo uses.
 - **Rol de la IA:** Tutor técnico senior y par de programación. El usuario busca aprender y desarrollar criterio.
 
@@ -44,17 +44,17 @@ Reglas duras:
 3. **Cada scope vive en una carpeta de `Features/`.** Endpoint, lógica y test juntos.
 4. **No organices por capas.** Sin `Controllers/`, `Services/` ni `Repositories/`.
 5. **No bufferices cuerpos.** Copia streams. Un test lo verifica con un cuerpo grande.
-6. **Respeta las invariantes de `Docs/PROJECT.md` sección 6.** Son condiciones de aceptación.
-7. **La documentación vive en `Docs/`.** En la raíz solo viven `AGENTS.md` y `README.md`.
+6. **Respeta las invariantes de `docs/PROJECT.md` sección 6.** Son condiciones de aceptación.
+7. **La documentación vive en `docs/`.** En la raíz solo viven `AGENTS.md` y `README.md`.
 
 ## 4. Flujo de Desarrollo por Scope
 
-1. **Inicio:** Lee `Docs/STATUS.md`. Identifica el scope activo y su criterio de done.
+1. **Inicio:** Lee `docs/STATUS.md`. Identifica el scope activo y su criterio de done.
 2. **Contrato:** Confirma con el usuario qué se construye y cómo se verifica. Una sola frase.
 3. **Test primero:** Escribe el test que falla. Muéstralo fallar. Después implementa.
 4. **Implementación:** Construye la rebanada vertical. Endpoint, lógica y test en la misma carpeta.
 5. **Verificación:** Ejecuta `dotnet build` y `dotnet test`. Corrige hasta que pase.
-6. **Cierre:** Actualiza `Docs/STATUS.md`. Crea el learning doc. Haz un commit único.
+6. **Cierre:** Actualiza `docs/STATUS.md`. Crea el learning doc. Haz un commit único.
 
 ```mermaid
 flowchart LR
@@ -73,16 +73,16 @@ flowchart LR
 
 ## 6. Cierre de Scope
 
-1. Crea `Docs/learning/scope-NN-nombre.md` desde `Docs/learning/scope-00-template.md`.
+1. Crea `docs/learning/scope-NN-nombre.md` desde `docs/learning/scope-00-template.md`.
 2. Escribe el documento en español y en estilo STE100.
-3. Actualiza `Docs/STATUS.md`: marca el scope, escribe el siguiente paso.
+3. Actualiza `docs/STATUS.md`: marca el scope, escribe el siguiente paso.
 4. Haz un commit: `feat(scope-NN): descripción`.
 
 ## 7. Reglas para la IA
 
 1. **No añadas paquetes NuGet sin preguntar.** Explica qué resuelve y qué alternativa existe.
 2. **No inventes APIs de .NET.** Verifica la firma en el SDK o en la documentación.
-3. **No refactorices fuera del scope.** Anota la deuda en `Docs/STATUS.md`.
+3. **No refactorices fuera del scope.** Anota la deuda en `docs/STATUS.md`.
 4. **No escribas código sin test.** La excepción requiere aprobación explícita del usuario.
 5. **No ocultes un error.** Si un test falla, muestra la salida y explica la causa.
 6. **No avances con una decisión ambigua.** Pregunta y espera.
@@ -90,8 +90,8 @@ flowchart LR
 
 ## 8. Orden de Lectura al Iniciar una Sesión
 
-1. `Docs/PROJECT.md`
-2. `Docs/STATUS.md`
+1. `docs/PROJECT.md`
+2. `docs/STATUS.md`
 3. `AGENTS.md` (este archivo)
 
 No leas ni modifiques nada más antes de conocer el scope activo.

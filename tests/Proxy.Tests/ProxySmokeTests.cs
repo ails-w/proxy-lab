@@ -1,11 +1,10 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
-public class ProxySmokeTests : IClassFixture<WebApplicationFactory<Program>>
+public class ProxySmokeTests : IClassFixture<ProxyFactory>
 {
     private readonly HttpClient _client;
 
-    public ProxySmokeTests(WebApplicationFactory<Program> factory)
+    public ProxySmokeTests(ProxyFactory factory)
     {
         _client = factory.CreateClient();
     }

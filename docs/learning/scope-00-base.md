@@ -82,3 +82,4 @@ LISTEN 127.0.0.1:5001  users:(("Upstream.Echo",...))
 - **Causa:** puerto equivocado. El proxy escucha en `8080`.
 - **Solución:** corregir el puerto.
 - **Regla para el futuro:** verificar el puerto con `ss -ltnp` antes de probar.
+
