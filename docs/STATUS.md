@@ -2,8 +2,8 @@
 
 ## Estado Actual
 
-- **Scope Activo:** Scope 01 — Reenvío mínimo.
-- **Siguiente paso inmediato:** Crear `ProxyEndpoint` con `MapFallback` y reenviar a un upstream fijo.
+- **Scope Activo:** Scope 02 — Streaming.
+- **Siguiente paso inmediato:** Escribir el test de cuerpo grande que falla y copiar los cuerpos por stream.
 - **Bloqueos / Pendientes:** Ninguno.
 
 ---
@@ -57,7 +57,7 @@ Los scopes 02, 03 y 06 no habilitan a nadie. Son calidad. Pueden moverse de orde
 - **Done:** `dotnet build` sin warnings. `dotnet test` verde. `curl :8080` devuelve el texto fijo. `curl :5001/health` devuelve `200`.
 - **Aprendes:** estructura de solución .NET, Kestrel, proyecto de test.
 
-### [ ] Scope 01 — Reenvío mínimo
+### [x] Scope 01 — Reenvío mínimo
 
 - **Construye:** `ProxyEndpoint` como fallback, `ProxyRequest`, `ProxyResponse`, `ProxyForwarder`. Un upstream fijo.
 - **Done:** `curl :8080/api/pedidos` devuelve la respuesta del echo. El echo registra el `Host`. Un test de integración pasa.

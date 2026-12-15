@@ -8,7 +8,9 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 public sealed class ProxyFactory : WebApplicationFactory<Program>
 {
-    private readonly HttpMessageHandler _handler = new EchoHandler();
+    private readonly EchoHandler _handler = new();
+
+    public Uri? LastUpstreamUri => _handler.LastUri;
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
@@ -21,10 +23,14 @@ public sealed class ProxyFactory : WebApplicationFactory<Program>
 
     private sealed class EchoHandler : HttpMessageHandler
     {
+        public Uri? LastUri { get; private set; }
+
         protected override Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
+            LastUri = request.RequestUri;
+
             var body = $"{{\"upstream\":\"echo\",\"path\":\"{request.RequestUri!.AbsolutePath}\"}}";
 
             var response = new HttpResponseMessage(HttpStatusCode.OK)

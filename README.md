@@ -6,7 +6,7 @@ El proyecto enseña redes y backend .NET. Prioriza entender el camino crítico d
 
 ## Estado
 
-MVP en diseño. Scope 00 completado. Scope 01 en curso.
+MVP en diseño. Scope 01 completado. Scope 02 en curso.
 
 ## Stack
 
@@ -29,11 +29,16 @@ MVP en diseño. Scope 00 completado. Scope 01 en curso.
 ```bash
 dotnet build
 dotnet test
+
+# Terminal 1
+dotnet run --project src/Upstream.Echo
+
+# Terminal 2
 dotnet run --project src/Proxy
-curl -v http://localhost:8080/
+curl -v http://localhost:8080/api/pedidos
 ```
 
-Los comandos funcionan a partir del Scope 01.
+El proxy reenvía a un upstream fijo en `:5001`.
 
 ## Estructura
 
