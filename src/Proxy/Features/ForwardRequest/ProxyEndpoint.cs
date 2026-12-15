@@ -54,6 +54,9 @@ public sealed class ProxyEndpoint
 
     private static ProxyRequest MapRequest(HttpRequest request)
     {
+        var hasBody = request.ContentLength is > 0
+            || request.Headers.ContainsKey("Transfer-Encoding");
+
         return new ProxyRequest
         {
             Method = request.Method,
@@ -62,7 +65,7 @@ public sealed class ProxyEndpoint
                 header => header.Key,
                 header => header.Value.Select(value => value ?? string.Empty).ToArray(),
                 StringComparer.OrdinalIgnoreCase),
-            Body = request.ContentLength is > 0 ? request.Body : null
+            Body = hasBody ? request.Body : null
         };
     }
 }

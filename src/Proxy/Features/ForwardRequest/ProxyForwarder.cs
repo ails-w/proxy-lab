@@ -6,6 +6,13 @@ namespace Proxy.Features.ForwardRequest;
 /// </summary>
 public sealed class ProxyForwarder : IProxyForwarder
 {
+    // Framing headers belong to each connection. HttpClient builds them for the upstream.
+    private static readonly HashSet<string> FramingHeaders = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "Content-Length",
+        "Transfer-Encoding"
+    };
+
     private readonly HttpClient _httpClient;
     private readonly Uri _upstreamBaseAddress;
 
@@ -32,6 +39,11 @@ public sealed class ProxyForwarder : IProxyForwarder
 
         foreach (var (name, values) in request.Headers)
         {
+            if (FramingHeaders.Contains(name))
+            {
+                continue;
+            }
+
             if (!message.Headers.TryAddWithoutValidation(name, values))
             {
                 message.Content?.Headers.TryAddWithoutValidation(name, values);
