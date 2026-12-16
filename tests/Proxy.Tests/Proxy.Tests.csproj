@@ -21,6 +21,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Proxy\Proxy.csproj" />
+    <ProjectReference Include="..\..\src\Upstream.Echo\Upstream.Echo.csproj" Aliases="EchoApp" />
   </ItemGroup>
 
 </Project>
