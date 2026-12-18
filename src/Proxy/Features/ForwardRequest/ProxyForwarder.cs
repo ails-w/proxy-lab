@@ -2,7 +2,7 @@ namespace Proxy.Features.ForwardRequest;
 
 /// <summary>
 /// Sends a <see cref="ProxyRequest"/> to a fixed upstream and maps the answer.
-/// The response body stream is not disposed here. The caller owns it.
+/// The response body stream owns the upstream response. Disposing it releases both.
 /// </summary>
 public sealed class ProxyForwarder : IProxyForwarder
 {
@@ -50,30 +50,40 @@ public sealed class ProxyForwarder : IProxyForwarder
             }
         }
 
-        // ResponseHeadersRead returns before the body is downloaded.
-        var response = await _httpClient.SendAsync(
-            message,
-            HttpCompletionOption.ResponseHeadersRead,
-            cancellationToken);
+        HttpResponseMessage? response = null;
 
-        var responseBody = await response.Content.ReadAsStreamAsync(cancellationToken);
-
-        var headers = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
-        foreach (var header in response.Headers)
+        try
         {
-            headers[header.Key] = header.Value.ToArray();
+            // ResponseHeadersRead returns before the body is downloaded.
+            response = await _httpClient.SendAsync(
+                message,
+                HttpCompletionOption.ResponseHeadersRead,
+                cancellationToken);
+
+            var responseBody = await response.Content.ReadAsStreamAsync(cancellationToken);
+
+            var headers = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase);
+            foreach (var header in response.Headers)
+            {
+                headers[header.Key] = header.Value.ToArray();
+            }
+
+            foreach (var header in response.Content.Headers)
+            {
+                headers[header.Key] = header.Value.ToArray();
+            }
+
+            return new ProxyResponse
+            {
+                StatusCode = (int)response.StatusCode,
+                Headers = headers,
+                Body = new ResponseOwnedStream(responseBody, response)
+            };
         }
-
-        foreach (var header in response.Content.Headers)
+        catch
         {
-            headers[header.Key] = header.Value.ToArray();
+            response?.Dispose();
+            throw;
         }
-
-        return new ProxyResponse
-        {
-            StatusCode = (int)response.StatusCode,
-            Headers = headers,
-            Body = responseBody
-        };
     }
 }

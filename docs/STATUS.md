@@ -2,8 +2,8 @@
 
 ## Estado Actual
 
-- **Scope Activo:** Scope 02 — Streaming.
-- **Siguiente paso inmediato:** Escribir el test de cuerpo grande que falla y copiar los cuerpos por stream.
+- **Scope Activo:** Scope 03 — Headers correctos.
+- **Siguiente paso inmediato:** Escribir el test unitario de los siete headers hop-by-hop.
 - **Bloqueos / Pendientes:** Ninguno.
 
 ---
@@ -63,7 +63,7 @@ Los scopes 02, 03 y 06 no habilitan a nadie. Son calidad. Pueden moverse de orde
 - **Done:** `curl :8080/api/pedidos` devuelve la respuesta del echo. El echo registra el `Host`. Un test de integración pasa.
 - **Aprendes:** routing, `MapFallback`, `HttpClient`, inyección de dependencias.
 
-### [ ] Scope 02 — Streaming
+### [x] Scope 02 — Streaming
 
 - **Construye:** copia de cuerpos por stream. Sin buffers intermedios.
 - **Done:** un `POST` de 10 MB llega intacto. Una descarga de 50 MB no sube la RAM. Un test verifica que no hay materialización.
